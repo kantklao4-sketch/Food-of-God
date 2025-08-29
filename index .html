@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เมนู: ครัวป้าวัฒน์</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta property="og:title" content="ครัวป้าวัฒน์">
+    <meta property="og:description" content="ลิ้มรสความจัดจ้านแบบดั้งเดิมของอาหารอีสานจากฝีมือแม่ครัวแนวหน้า">
+    <meta property="og:image" content="http://googleusercontent.com/file_content/5">
+    <meta property="og:url" content="YOUR_WEBSITE_URL_HERE"> 
+    <meta property="og:type" content="website">
+
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(to bottom right, #FF7F50, #FF6347, #DC143C); 
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        .bg-card-light {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        .border-card-light {
+            border-color: #ddd;
+        }
+        .hover-effect:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .menu-category-button {
+            @apply px-5 py-2 text-white bg-orange-600 rounded-full shadow-lg hover:bg-orange-700 transition-all duration-300;
+        }
+        .menu-item-card {
+            @apply bg-white text-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 transform;
+        }
+        .contact-button {
+            @apply flex items-center justify-center gap-3 px-6 py-3 font-medium rounded-full shadow-lg transition-transform transform hover:scale-105;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 24px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            color: #333;
+            animation: slide-in 0.3s ease-out;
+        }
+        @keyframes slide-in {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .close-button {
+            @apply text-gray-500 hover:text-gray-800 transition-colors duration-200;
+        }
+        .edit-button-icon {
+            @apply absolute top-3 right-3 text-gray-500 hover:text-red-500 transition-colors duration-200 cursor-pointer;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="container mx-auto px-4 py-12 max-w-6xl relative z-10">
+        
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-bold text-red-600 mb-4 drop-shadow-lg">
+                ครัวป้าวัฒน์
+            </h1>
+            <p class="text-3xl md:text-5xl font-bold text-lime-500 mb-4 drop-shadow-lg">
+                และอาหารพิเศษตามฤดูกาล
+            </p>
+            <p class="text-lg md:text-xl italic text-white drop-shadow-md">
+                ประสบการณ์แม่ครัวแนวหน้าประจำหมู่บ้านมายาวนาน
+            </p>
+        </header>
+
+        <main>
+            
+            <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be dynamically generated here -->
+            </div>
+            
+        </main>
+
+        <footer class="mt-16 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-white">ติดต่อเรา</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <a href="https://line.me" target="_blank" class="contact-button bg-green-500 hover:bg-green-600 text-white">
+                    <i class="fa-brands fa-line fa-2x"></i> <span>Line</span>
+                </a>
+                <a href="tel:+66987654321" class="contact-button bg-blue-500 hover:bg-blue-600 text-white">
+                    <i class="fa-solid fa-phone fa-2x"></i> <span>โทรศัพท์</span>
+                </a>
+            </div>
+            <p class="text-xs text-gray-300 mt-6">
+                © 2024 ครัวป้าวัฒน์
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center border-b pb-2 mb-4">
+                <h3 class="text-2xl font-semibold">แก้ไขเมนู</h3>
+                <button onclick="closeModal()" class="close-button text-3xl">&times;</button>
+            </div>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="mb-4">
+                    <label for="edit-name" class="block text-gray-700 font-bold mb-2">ชื่อเมนู</label>
+                    <input type="text" id="edit-name" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="mb-4">
+                    <label for="edit-description" class="block text-gray-700 font-bold mb-2">คำอธิบาย</label>
+                    <textarea id="edit-description" class="w-full p-2 border rounded h-24" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="edit-price" class="block text-gray-700 font-bold mb-2">ราคา (เช่น "50 บาท/ถุง")</label>
+                    <input type="text" id="edit-price" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="flex justify-end gap-4">
+                    <button type="button" onclick="closeModal()" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400">ยกเลิก</button>
+                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, setDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId;
+        const menuContainer = document.getElementById('menu-container');
+        const editModal = document.getElementById('edit-modal');
+        const editForm = document.getElementById('edit-form');
+
+        const menuData = [
+            { id: "larb-moo", name: "ลาบหมู", description: "ลาบหมูสับคลุกเคล้ากับข้าวคั่วหอมๆ พริกป่น มะนาว และหอมแดง ปรุงรสจัดจ้าน", price: "50 บาท/ถุง", icon: "fa-pepper-hot" },
+            { id: "larb-nuea", name: "ลาบเนื้อ", description: "ลาบเนื้อวัวสับแบบอีสานแท้ ปรุงรสด้วยเครื่องเทศหอมๆ", price: "50 บาท/ถุง", icon: "fa-bowl-food" },
+            { id: "koi-nuea", name: "ก้อยเนื้อ", description: "ก้อยเนื้อดิบสับปรุงรสจัดจ้านกับพริกป่นและข้าวคั่ว", price: "50 บาท/ถุง", icon: "fa-utensils" },
+            { id: "tom-nuea", name: "ต้มเนื้อ", description: "ซุปต้มเนื้อรสชาติเปรี้ยวเผ็ด เค็ม กลมกล่อม เนื้อเปื่อยนุ่ม", price: "40 บาท/ถุง", icon: "fa-hot-tub-person" },
+            { id: "nuea-moo-dad-diao", name: "เนื้อ/หมูแดดเดียว", description: "เนื้อ/หมูหมักสูตรพิเศษนำไปทอดจนเหลืองกรอบนอกนุ่มใน ทอดด้วยหม้อทอดไร้น้ำมัน", price: "50 บาท/ชุด", icon: "fa-sun-plant-wilt" },
+            { id: "khao-niao", name: "ข้าวเหนียว", description: "ข้าวเหนียวนึ่งใหม่ๆ หอมกรุ่น ทานคู่กับอาหารอีสานเข้ากันสุดๆ", price: "10 บาท/ถุง", icon: "fa-seedling" }
+        ];
+
+        async function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                auth.onAuthStateChanged(user => {
+                    if (user) {
+                        userId = user.uid;
+                        // Use the new, more specific path for private user data
+                        const menuCollectionPath = `artifacts/${appId}/users/${userId}/menu`;
+                        const menuCollection = collection(db, menuCollectionPath);
+                        
+                        // Check if the menu collection is empty and populate it if needed
+                        checkAndPopulateMenu(menuCollection);
+                        
+                        // Listen for real-time changes to the menu
+                        onSnapshot(menuCollection, (snapshot) => {
+                            const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                            if (items.length > 0) {
+                                renderMenu(items);
+                            }
+                        });
+                    } else {
+                        console.log("No user signed in.");
+                    }
+                });
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+                menuContainer.innerHTML = `<p class="text-red-500 text-center">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล: ${error.message}</p>`;
+            }
+        }
+        
+        // This function will check if the user's menu collection is empty and populate it.
+        async function checkAndPopulateMenu(menuCollection) {
+            const snapshot = await getDocs(menuCollection);
+            if (snapshot.empty) {
+                console.log("Populating menu for the first time...");
+                for (const item of menuData) {
+                    await setDoc(doc(menuCollection, item.id), item);
+                }
+            }
+        }
+
+        function renderMenu(items) {
+            menuContainer.innerHTML = '';
+            items.forEach(item => {
+                const itemHtml = `
+                    <div class="bg-card-light text-gray-800 rounded-xl p-6 border border-card-light hover-effect relative">
+                        <h3 class="text-2xl font-semibold mb-2 ${item.icon.includes('hot-tub') || item.icon.includes('seedling') ? 'text-lime-500' : 'text-red-600'}">
+                            <i class="fa-solid ${item.icon}"></i> ${item.name}
+                        </h3>
+                        <p class="text-gray-600 mb-4">
+                            ${item.description}
+                        </p>
+                        <div class="flex justify-between items-center text-xl font-bold">
+                            <span class="text-orange-500">${item.price}</span>
+                            <button class="bg-red-600 px-4 py-1 rounded-full text-white text-base">
+                                สั่งเลย
+                            </button>
+                        </div>
+                        <button onclick="openModal('${item.id}', '${item.name}', '${item.description}', '${item.price}')" class="edit-button-icon">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+                `;
+                menuContainer.innerHTML += itemHtml;
+            });
+        }
+
+        // Global functions to handle modal and form submission
+        window.openModal = (id, name, description, price) => {
+            document.getElementById('edit-id').value = id;
+            document.getElementById('edit-name').value = name;
+            document.getElementById('edit-description').value = description;
+            document.getElementById('edit-price').value = price;
+            editModal.style.display = 'flex';
+        };
+
+        window.closeModal = () => {
+            editModal.style.display = 'none';
+        };
+
+        editForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const name = document.getElementById('edit-name').value;
+            const description = document.getElementById('edit-description').value;
+            const price = document.getElementById('edit-price').value;
+
+            try {
+                const itemRef = doc(db, `artifacts/${appId}/users/${userId}/menu`, id);
+                await setDoc(itemRef, { name, description, price }, { merge: true });
+                closeModal();
+                console.log("Menu item updated successfully!");
+            } catch (error) {
+                console.error("Error updating document: ", error);
+            }
+        });
+        
+        initFirebase();
+    </script>
+</body>
+</html>
